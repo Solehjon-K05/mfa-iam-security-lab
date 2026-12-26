@@ -1,0 +1,30 @@
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Sensitive data
+*.db
+*.db-*
+*.sqlite*
+*.log*
+*.key
+*.pem
+*.env
+.env*
+*.secret
+mfa_qr.png
+*recovery_codes*.txt
+
+# Development backups
+*backup*
+*_before_*
+*.bak
+mfa_test.py
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

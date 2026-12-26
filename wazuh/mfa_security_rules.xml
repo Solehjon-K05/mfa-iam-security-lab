@@ -1,0 +1,91 @@
+<group name="mfa_security,authentication,">
+
+  <rule id="110100" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="application" type="pcre2">^MFA-Security-Lab$</field>
+    <description>MFA Security Lab event</description>
+  </rule>
+
+  <rule id="110101" level="3">
+    <if_sid>110100</if_sid>
+    <field name="event" type="pcre2">^authentication_success$</field>
+    <description>MFA Lab: Successful authentication</description>
+    <group>authentication_success,</group>
+  </rule>
+
+  <rule id="110102" level="5">
+    <if_sid>110100</if_sid>
+    <field name="event" type="pcre2">^password_failed$</field>
+    <description>MFA Lab: Failed password attempt</description>
+    <group>authentication_failed,</group>
+  </rule>
+
+  <rule id="110103" level="7">
+    <if_sid>110100</if_sid>
+    <field name="event" type="pcre2">^mfa_failed$</field>
+    <description>MFA Lab: Failed MFA verification</description>
+    <group>authentication_failed,mfa_failed,</group>
+  </rule>
+
+  <rule id="110104" level="10">
+    <if_sid>110100</if_sid>
+    <field name="event" type="pcre2">^account_locked$</field>
+    <description>MFA Lab: Account locked after authentication failures</description>
+    <group>account_lockout,</group>
+  </rule>
+
+  <rule id="110105" level="10">
+    <if_sid>110100</if_sid>
+    <field name="event" type="pcre2">^authorization_denied$</field>
+    <description>MFA Lab: Unauthorized access blocked</description>
+    <group>access_denied,</group>
+  </rule>
+
+  <rule id="110106" level="7">
+    <if_sid>110100</if_sid>
+    <field name="event" type="pcre2">^recovery_code_used$</field>
+    <description>MFA Lab: Emergency recovery code authentication</description>
+    <group>recovery_authentication,</group>
+  </rule>
+
+  <rule id="110107" level="8">
+    <if_sid>110100</if_sid>
+    <field name="event" type="pcre2">^csrf_failed$</field>
+    <description>MFA Lab: CSRF verification failed</description>
+    <group>csrf_failed,</group>
+  </rule>
+
+  <rule id="110108" level="7">
+    <if_sid>110100</if_sid>
+    <field name="event" type="pcre2">^rate_limit_exceeded$</field>
+    <description>MFA Lab: Authentication rate limit exceeded</description>
+    <group>rate_limit,</group>
+  </rule>
+<rule id="110109" level="12" frequency="5" timeframe="120">
+  <if_matched_sid>110102</if_matched_sid>
+  <same_field>username</same_field>
+  <description>MFA Lab: Possible brute-force attack against $(username)</description>
+  <mitre>
+    <id>T1110</id>
+  </mitre>
+  <group>authentication_failed,brute_force,</group>
+</rule>
+
+<rule id="110110" level="6">
+  <if_sid>110100</if_sid>
+  <field name="event" type="pcre2">^admin_account_unlock$</field>
+  <regex type="pcre2">"status"\s*:\s*"success"</regex>
+  <description>MFA Lab: Administrator $(actor) unlocked account $(username)</description>
+  <group>privileged_activity,account_management,</group>
+</rule>
+
+<rule id="110111" level="8">
+  <if_sid>110100</if_sid>
+  <field name="event" type="pcre2">^admin_account_unlock$</field>
+  <regex type="pcre2">"status"\s*:\s*"blocked"</regex>
+  <description>MFA Lab: Account unlock attempt blocked</description>
+  <group>privileged_activity,access_denied,</group>
+</rule>
+
+
+</group>

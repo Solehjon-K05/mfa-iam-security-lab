@@ -1,0 +1,9 @@
+<!-- Example only: replace YOUR_WINDOWS_USERNAME and merge the localfile
+     block into the existing agent ossec_config. Do not replace the full
+     agent configuration or include credentials. -->
+<ossec_config>
+  <localfile>
+    <location>C:\Users\YOUR_WINDOWS_USERNAME\mfa-Security-Lab\security.log</location>
+    <log_format>json</log_format>
+  </localfile>
+</ossec_config>
